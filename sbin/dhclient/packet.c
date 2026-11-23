@@ -207,6 +207,8 @@ decode_udp_ip_header(unsigned char *buf, int bufix, struct sockaddr_in *from,
 	 */
 	if (!data) {
 		data = buf + bufix + ip_len + sizeof(*udp);
+		if (ntohs(udp->uh_ulen) < sizeof(*udp))
+			return (-1);
 		len = ntohs(udp->uh_ulen) - sizeof(*udp);
 		udp_packets_length_checked++;
 		if (len + data > buf + bufix + buflen) {
